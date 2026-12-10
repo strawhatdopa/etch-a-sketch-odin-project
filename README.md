@@ -1,2 +1,2 @@
 # etch-a-sketch-odin-project
-Project for the Odin Project
+Second to the last project for the javascript foundations course of The Odin Project
