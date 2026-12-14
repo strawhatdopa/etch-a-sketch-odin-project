@@ -16,7 +16,15 @@ gridSize.addEventListener("mousedown", gridMaker);
 
 
 function textParser(text) {
+
+    if (text.includes("x") === false) {
+        return alert("Entered an invalid input, you must type NumberxNumber");
+    }
+
+    let textArray = text.split("x");
+
     
+
 }
 
 
@@ -26,7 +34,9 @@ function gridMaker() {
     let gridQuestion = prompt("Enter your desired grid size \n\nMinimum size is 16x16 \nMaximum size is 100x100", 16);
 
     
-    
+    let answer = textParser(gridQuestion);
+
+
 
     
     /*
@@ -51,6 +61,8 @@ function gridMaker() {
 
 
 }
+
+gridMaker();
 
 
 
