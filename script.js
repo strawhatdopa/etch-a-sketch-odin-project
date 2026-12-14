@@ -25,6 +25,8 @@ function textParser(text) {
 
     let conditionNumber = 0;
 
+    textArray = textArray.map(Number);
+
     if (textArray[0] != textArray.at(-1)) {
         console.log(textArray);
         conditionNumber++;
@@ -36,8 +38,13 @@ function textParser(text) {
         alert("Too many x's");
     }
 
+    if (textArray[0] > 100 && textArray.at(-1) > 100) {
+        conditionNumber++;
+        alert("Cannot be bigger than 100x100")
+    }
+
     if (conditionNumber > 0) {
-        return;
+        return false;
     }
 
     return textArray;
@@ -59,9 +66,23 @@ function gridMaker() {
     
     let answer = textParser(gridQuestion);
 
+    if (answer === false) {
+        return alert("Click the button again and enter a valid input")
+    }
+
     let totalGrid = gridParser(answer);
+ 
+    while (gridParent.firstChild) {
+        gridParent.removeChild(gridParent.firstChild);
+    }
 
     
+    for (let i = 0; i < totalGrid; i++) {
+        grid = document.createElement("div");
+        grid.classList.add("allGrid");
+        grid.textContent = "Hello";
+        gridParent.appendChild(grid);
+    }
     
     
     /*
@@ -87,7 +108,7 @@ function gridMaker() {
 
 }
 
-gridMaker();
+gridSize.addEventListener("mouseclick", gridMaker);
 
 
 
