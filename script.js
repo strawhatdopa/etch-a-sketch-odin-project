@@ -1,0 +1,66 @@
+const gridParent = document.querySelector("#gridParent");
+const gridSize = document.querySelector("#gridSize");
+let gridDefaultSize = 256;
+let grid;
+
+
+for (let i = 0; i < gridDefaultSize; i++) {
+    grid = document.createElement("div");
+    grid.classList.add("allGrid");
+    grid.textContent = "Hello";
+    gridParent.appendChild(grid);
+}
+
+
+gridSize.addEventListener("mousedown", gridMaker);
+
+
+function textParser(text) {
+    
+}
+
+
+
+function gridMaker() {
+
+    let gridQuestion = prompt("Enter your desired grid size \n\nMinimum size is 16x16 \nMaximum size is 100x100", 16);
+
+    
+    
+
+    
+    /*
+    Gets a number from the eventlistener
+
+    Parses through the answer (filters out non-answers or strings or what-have-you)\
+
+    Probably a switch case statement since there's going to be a lot
+
+    Remove all of the DIV children of gridParent
+
+    Uses the number to go through a for loop
+
+    Which makes the necessary boxes
+
+    For loop ends
+
+    Function ends
+
+    */
+    
+
+
+}
+
+
+
+/* I'm in the etch-a-sketch
+It should already have the default size for the grid which is 16x16
+Then if I need to change it it has a button called "Grid Size"
+
+when I click that button
+
+I get a prompt to enter a size not smaller than 16x16 or larger than 100x100
+
+*/
+
