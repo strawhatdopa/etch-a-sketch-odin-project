@@ -23,7 +23,31 @@ function textParser(text) {
 
     let textArray = text.split("x");
 
+    let conditionNumber = 0;
+
+    if (textArray[0] != textArray.at(-1)) {
+        console.log(textArray);
+        conditionNumber++;
+        alert("Two different numbers are not allowed");
+    }
     
+    if (textArray.includes('')) {
+        conditionNumber++;
+        alert("Too many x's");
+    }
+
+    if (conditionNumber > 0) {
+        return;
+    }
+
+    return textArray;
+}
+
+function gridParser(number) {
+
+    let x = number[0] * number[1]
+
+    return x;
 
 }
 
@@ -32,12 +56,13 @@ function textParser(text) {
 function gridMaker() {
 
     let gridQuestion = prompt("Enter your desired grid size \n\nMinimum size is 16x16 \nMaximum size is 100x100", 16);
-
     
     let answer = textParser(gridQuestion);
 
+    let totalGrid = gridParser(answer);
 
-
+    
+    
     
     /*
     Gets a number from the eventlistener
