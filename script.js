@@ -13,6 +13,11 @@ for (let i = 0; i < gridDefaultSize; i++) {
 
 let allGrid = document.querySelectorAll(".allGrid");
 
+allGrid.forEach((grid) => {
+    grid.style.width = "6.25%";
+    grid.style.width = "6.25%";
+});
+
 
 gridSize.addEventListener("mousedown", gridMaker);
 
@@ -60,6 +65,11 @@ function gridParser(number) {
 
 }
 
+function boxSizeParser(number) {
+    let result = 100 / number[0] 
+    return result;
+}
+
 
 
 function gridMaker() {
@@ -86,6 +96,13 @@ function gridMaker() {
     }
 
     allGrid = document.querySelectorAll(".allGrid");
+
+    let percentageNum = boxSizeParser(answer);
+
+    allGrid.forEach((grid) => {
+        grid.style.width = `${percentageNum}%`;
+        grid.style.height = `${percentageNum}%`;
+    });
 
     allGrid.forEach((grid) => {
         grid.addEventListener("mouseenter", () => {
