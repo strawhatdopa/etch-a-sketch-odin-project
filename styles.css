@@ -1,7 +1,41 @@
 body {
     background-color: #1A1A1D;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#sketchPad {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid red;
+    padding: 100px;
+    background-color: maroon;
+    margin: 100px;
+}
+
+#gridGrandParent {
+    display: flex;
+    width: 1000px;
+    height: 1000px;
+}
+
+#gridParent {
+    display: flex;
+    flex-wrap: wrap;
+    flex: auto;
+    justify-content: center;
 }
 
 .allGrid {
-    color: #A64D79;
+    background-color: #1A1A1D;
+    width: 6.25%;
+    height: 6.25;
+}
+
+
+.buttonParent {
+    display: flex;
 }

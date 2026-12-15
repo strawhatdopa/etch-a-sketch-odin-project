@@ -4,12 +4,14 @@ let gridDefaultSize = 256;
 let grid;
 
 
+
 for (let i = 0; i < gridDefaultSize; i++) {
     grid = document.createElement("div");
     grid.classList.add("allGrid");
-    grid.textContent = "Hello";
     gridParent.appendChild(grid);
 }
+
+let allGrid = document.querySelectorAll(".allGrid");
 
 
 gridSize.addEventListener("mousedown", gridMaker);
@@ -80,30 +82,16 @@ function gridMaker() {
     for (let i = 0; i < totalGrid; i++) {
         grid = document.createElement("div");
         grid.classList.add("allGrid");
-        grid.textContent = "Hello";
         gridParent.appendChild(grid);
     }
-    
-    
-    /*
-    Gets a number from the eventlistener
 
-    Parses through the answer (filters out non-answers or strings or what-have-you)\
+    allGrid = document.querySelectorAll(".allGrid");
 
-    Probably a switch case statement since there's going to be a lot
-
-    Remove all of the DIV children of gridParent
-
-    Uses the number to go through a for loop
-
-    Which makes the necessary boxes
-
-    For loop ends
-
-    Function ends
-
-    */
-    
+    allGrid.forEach((grid) => {
+        grid.addEventListener("mouseenter", () => {
+            grid.style.backgroundColor = "red";
+        });
+    });
 
 
 }
@@ -112,13 +100,12 @@ gridSize.addEventListener("mouseclick", gridMaker);
 
 
 
-/* I'm in the etch-a-sketch
-It should already have the default size for the grid which is 16x16
-Then if I need to change it it has a button called "Grid Size"
+allGrid.forEach((grid) => {
+    grid.addEventListener("mouseenter", () => {
+        grid.style.backgroundColor = "red";
+    });
+});
 
-when I click that button
 
-I get a prompt to enter a size not smaller than 16x16 or larger than 100x100
 
-*/
 
