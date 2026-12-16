@@ -15,11 +15,33 @@ let allGrid = document.querySelectorAll(".allGrid");
 
 allGrid.forEach((grid) => {
     grid.style.width = "6.25%";
-    grid.style.width = "6.25%";
+    grid.style.height = "6.25%";
 });
 
 
 gridSize.addEventListener("mousedown", gridMaker);
+
+allGrid.forEach((grid) => {
+
+    let opacityValue = 1;
+
+    const randomBetween = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+    const r = randomBetween(0, 255);
+    const g = randomBetween(0, 255);
+    const b = randomBetween(0, 255);
+    const rgb = `rgb(${r},${g},${b})`;
+
+    grid.addEventListener("mouseenter", () => {
+
+        if (opacityValue === 10) {
+            return;
+        }
+        
+        grid.style.backgroundColor = rgb;
+        grid.style.opacity = `0.${opacityValue}`;
+        opacityValue++;
+    });
+});
 
 
 function textParser(text) {
@@ -104,25 +126,39 @@ function gridMaker() {
         grid.style.height = `${percentageNum}%`;
     });
 
+
     allGrid.forEach((grid) => {
+
+        let opacityValue = 1;
+
+        const randomBetween = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+        const r = randomBetween(0, 255);
+        const g = randomBetween(0, 255);
+        const b = randomBetween(0, 255);
+        const rgb = `rgb(${r},${g},${b})`;
+
         grid.addEventListener("mouseenter", () => {
-            grid.style.backgroundColor = "red";
+
+            if (opacityValue === 10) {
+                return;
+            }
+
+            grid.style.backgroundColor = rgb;
+            grid.style.opacity = `0.${opacityValue}`;
+            opacityValue++;
+        });
+    });
+
+    reset.addEventListener("mousedown", () => {
+        allGrid.forEach((grid) => {
+            grid.style.backgroundColor = "#1A1A1D";
+            grid.style.opacity = "1";
+            opacityValue = 1;
         });
     });
 
 
 }
 
-gridSize.addEventListener("mouseclick", gridMaker);
-
-
-
-allGrid.forEach((grid) => {
-    grid.addEventListener("mouseenter", () => {
-        grid.style.backgroundColor = "red";
-    });
-});
-
-
-
+const reset = document.querySelector("#reset");
 
